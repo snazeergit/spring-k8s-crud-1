@@ -23,6 +23,17 @@ it to Minikube.
 minikube image load springboot-crud-k8s:1.0
 ```
 
+3.3 Applying configMap and Secrets to kubernetes cluster.
+```bash
+kubectl apply -f mysql-configMap.yaml
+kubectl apply -f mysql-secrets.yaml
+```
+
+To encrypt the password `root` using base64 format 
+```bash
+echo -n "root" | base64 
+```
+
 4.1 Run db-deployment.yaml to apply deployment and service objects to kubernetes cluster.
 ```bash
 kubectl apply -f db-deployment.yaml
